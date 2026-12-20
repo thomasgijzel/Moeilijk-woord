@@ -1,0 +1,8 @@
+# Android-bouwbestanden
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Werkmap van de iPhone-widget (staat in je Claude-account)
+iphone-widget/

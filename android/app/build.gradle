@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// De webversie (index.html en woorden.js in de hoofdmap van de repo) gaat mee als assets:
+// de app toont die pagina, en de widget leest de woorden uit woorden.js.
+def webAssets = layout.buildDirectory.dir("webassets")
+tasks.register('kopieerWeb', Copy) {
+    from(rootProject.file('..')) {
+        include 'index.html', 'woorden.js'
+    }
+    into webAssets
+}
+
+android {
+    namespace 'nl.moeilijkwoord'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'nl.moeilijkwoord'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Vaste sleutel in de repo, zodat een nieuwe APK over de oude heen geïnstalleerd kan worden.
+        release {
+            storeFile file('../keystore/moeilijk-woord.keystore')
+            storePassword 'moeilijkwoord'
+            keyAlias 'moeilijkwoord'
+            keyPassword 'moeilijkwoord'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    sourceSets {
+        main.assets.srcDirs += webAssets
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'kopieerWeb' }

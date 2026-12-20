@@ -131,12 +131,14 @@ footer{color:var(--on-bg);opacity:.75;font-size:14px;margin-top:36px}
   let bewaard = laad();
   let toastTimer, laatstVerwijderd;
 
+  // In de Android-app staat de lijst in de app zelf (window.Android), zodat de widget hem ook ziet.
+  const app = window.Android;
   function laad() {
-    try { const v = JSON.parse(localStorage.getItem(SLEUTEL)); return Array.isArray(v) ? v : []; }
+    try { const v = JSON.parse(app ? app.getSaved() : localStorage.getItem(SLEUTEL)); return Array.isArray(v) ? v : []; }
     catch { return []; }
   }
   function opslaan() {
-    try { localStorage.setItem(SLEUTEL, JSON.stringify(bewaard)); } catch {}
+    try { if (app) app.setSaved(JSON.stringify(bewaard)); else localStorage.setItem(SLEUTEL, JSON.stringify(bewaard)); } catch {}
   }
   const isBewaard = w => bewaard.some(b => b.w === w);
 
@@ -249,6 +251,9 @@ footer{color:var(--on-bg);opacity:.75;font-size:14px;margin-top:36px}
   setInterval(() => { if (vandaagNr() !== dag) { dag = vandaagNr(); toon(dagIndex(dag)); } }, 60000);
   // Andere tabbladen houden de lijst gelijk.
   addEventListener("storage", e => { if (e.key === SLEUTEL) { bewaard = laad(); zetBewaarKnop(); tekenLijst(); } });
+
+  window.herlaad = () => { bewaard = laad(); zetBewaarKnop(); tekenLijst(); };
+  if (app) document.querySelector("footer").textContent = "Je bewaarde woorden zie je ook in de widget op je startscherm.";
 
   toon(huidig, false);
   tekenLijst();
