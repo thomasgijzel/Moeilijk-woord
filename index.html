@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moeilijk woord van de dag</title>
+<meta name="description" content="Elke dag een moeilijk Nederlands woord met betekenis, voorbeeldzin en herkomst. Ververs voor een ander woord en bewaar je favorieten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#1f3fd1,#0d1a5c);
+  --card:light-dark(#ffffff,#16245f);
+  --ink:light-dark(#12153a,#f3f4ff);
+  --soft:light-dark(#4a4f78,#b9bfe8);
+  --line:light-dark(#e2e5f5,#2b3a80);
+  --acc:#ffd23f;
+  --on-bg:#ffffff;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:clamp(20px,5vw,56px) max(16px,4vw) 48px}
+header{color:var(--on-bg);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin-bottom:16px}
+header h1{font:600 17px/1.2 "Instrument Sans",sans-serif;margin:0}
+header p{margin:0;opacity:.85}
+.card{background:var(--card);border-radius:20px;padding:clamp(22px,5vw,44px);box-shadow:0 24px 48px -24px #0008}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--soft);font-size:15px}
+.tag{background:var(--acc);color:#12153a;font-weight:600;border-radius:999px;padding:2px 12px;font-size:14px}
+#woord{font:700 clamp(36px,8vw,60px)/1.05 Fraunces,Georgia,serif;margin:14px 0 4px;overflow-wrap:anywhere;letter-spacing:-.01em}
+#afbreking{color:var(--soft);margin:0 0 22px;font-size:17px}
+#betekenis{font-size:clamp(18px,2.6vw,21px);line-height:1.45;margin:0 0 22px}
+dl{margin:0;display:grid;gap:16px;border-top:1px solid var(--line);padding-top:20px}
+dt{font-weight:600;font-size:14px;color:var(--soft);margin-bottom:2px}
+dd{margin:0}
+#voorbeeld{font:italic 500 18px/1.5 Fraunces,Georgia,serif}
+.acties{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+button{font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button svg{width:20px;height:20px;flex:none}
+button:hover{background:var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.hoofd{background:var(--ink);color:var(--card)}
+button.hoofd:hover{opacity:.9;background:var(--ink)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#12153a}
+button[aria-pressed=true] .hart{fill:currentColor}
+button[hidden]{display:none}
+section{margin-top:40px;color:var(--on-bg)}
+.kop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+section h2{font:700 30px/1.1 Fraunces,Georgia,serif;margin:0}
+section h2 span{color:var(--acc)}
+.kop button{border-color:var(--on-bg);color:var(--on-bg);min-height:40px;font-size:15px}
+.kop button:hover{background:#ffffff22}
+#zoek{width:100%;font:16px "Instrument Sans",sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--card);color:var(--ink);margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--card);color:var(--ink);border-radius:14px;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 0}
+li .open{flex:1;border:0;border-radius:12px;justify-content:flex-start;text-align:left;padding:10px 16px;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px}
+li .open b{font:700 20px/1.2 Fraunces,Georgia,serif}
+li .open small{font:400 14px/1.4 "Instrument Sans",sans-serif;color:var(--soft);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+li .weg{border:0;padding:0;width:44px;justify-content:center;color:var(--soft)}
+.leeg{background:#ffffff1a;border:2px dashed #ffffff66;border-radius:14px;padding:22px;text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--card);border-radius:999px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #0006;max-width:calc(100% - 32px)}
+#toast[hidden]{display:none}
+#toast button{border-color:var(--card);color:var(--card);min-height:38px}
+#toast button:hover{background:#ffffff22}
+footer{color:var(--on-bg);opacity:.75;font-size:14px;margin-top:36px}
+.card.wissel{animation:in .35s ease}
+@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.card.wissel{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Moeilijk woord van de dag</h1>
+    <p id="datum"></p>
+  </header>
+
+  <article class="card" id="kaart" aria-live="polite">
+    <div class="meta"><span class="tag" id="label">Woord van vandaag</span><span id="soort"></span></div>
+    <h2 id="woord"></h2>
+    <p id="afbreking"></p>
+    <p id="betekenis"></p>
+    <dl>
+      <div><dt>Voorbeeld</dt><dd id="voorbeeld"></dd></div>
+      <div><dt>Herkomst</dt><dd id="herkomst"></dd></div>
+    </dl>
+    <div class="acties">
+      <button class="hoofd" id="ververs" type="button" title="Sneltoets: R">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        Ander woord
+      </button>
+      <button id="bewaar" type="button" aria-pressed="false" title="Sneltoets: B">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path class="hart" d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>
+        <span>Bewaar</span>
+      </button>
+      <button id="vandaag" type="button" hidden>Terug naar vandaag</button>
+    </div>
+  </article>
+
+  <section aria-labelledby="bewaard-kop">
+    <div class="kop">
+      <h2 id="bewaard-kop">Bewaarde woorden <span id="aantal"></span></h2>
+      <button id="kopieer" type="button" hidden>Kopieer lijst</button>
+    </div>
+    <input id="zoek" type="search" placeholder="Zoek in je bewaarde woorden" aria-label="Zoek in je bewaarde woorden" hidden>
+    <ul id="lijst"></ul>
+  </section>
+
+  <footer>Je bewaarde woorden blijven in deze browser opgeslagen.</footer>
+</main>
+
+<div id="toast" role="status" hidden><span id="toast-tekst"></span><button id="toast-knop" type="button">Ongedaan maken</button></div>
+
+<script src="woorden.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const SLEUTEL = "moeilijk-woord:bewaard";
+  const N = WOORDEN.length;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // Dagnummer op basis van de lokale datum (niet UTC).
+  const vandaagNr = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const ggd = (a, b) => b ? ggd(b, a % b) : a;
+  let stap = 37; while (ggd(stap, N) !== 1) stap++;
+  // Elke dag een ander woord; de hele lijst komt aan bod voordat er een terugkomt.
+  const dagIndex = nr => ((nr * stap) % N + N) % N;
+
+  let huidig = dagIndex(vandaagNr());
+  let bewaard = laad();
+  let toastTimer, laatstVerwijderd;
+
+  function laad() {
+    try { const v = JSON.parse(localStorage.getItem(SLEUTEL)); return Array.isArray(v) ? v : []; }
+    catch { return []; }
+  }
+  function opslaan() {
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(bewaard)); } catch {}
+  }
+  const isBewaard = w => bewaard.some(b => b.w === w);
+
+  function toon(i, animatie = true) {
+    huidig = i;
+    const x = WOORDEN[i];
+    $("woord").textContent = x.w;
+    $("afbreking").textContent = x.a;
+    $("soort").textContent = x.s;
+    $("betekenis").textContent = x.d;
+    $("voorbeeld").textContent = x.v;
+    $("herkomst").textContent = x.h;
+    const isVandaag = i === dagIndex(vandaagNr());
+    $("label").textContent = isVandaag ? "Woord van vandaag" : "Extra woord";
+    $("vandaag").hidden = isVandaag;
+    zetBewaarKnop();
+    if (animatie) { const k = $("kaart"); k.classList.remove("wissel"); void k.offsetWidth; k.classList.add("wissel"); }
+  }
+
+  function zetBewaarKnop() {
+    const aan = isBewaard(WOORDEN[huidig].w);
+    $("bewaar").setAttribute("aria-pressed", aan);
+    $("bewaar").querySelector("span").textContent = aan ? "Bewaard" : "Bewaar";
+  }
+
+  function tekenLijst() {
+    const q = $("zoek").value.trim().toLowerCase();
+    const rij = [...bewaard].sort((a, b) => b.at - a.at)
+      .filter(b => !q || (b.w + " " + b.d).toLowerCase().includes(q));
+    $("aantal").textContent = bewaard.length ? bewaard.length : "";
+    $("zoek").hidden = bewaard.length < 4;
+    $("kopieer").hidden = !bewaard.length;
+    if (!bewaard.length) {
+      $("lijst").innerHTML = '<li class="leeg">Nog niets bewaard. Tik op <b>Bewaar</b> bij een woord dat je leuk vindt.</li>';
+      return;
+    }
+    if (!rij.length) { $("lijst").innerHTML = '<li class="leeg">Geen bewaard woord gevonden.</li>'; return; }
+    $("lijst").innerHTML = rij.map(b => `
+      <li>
+        <button class="open" type="button" data-w="${esc(b.w)}"><b>${esc(b.w)}</b><small>${esc(b.d)}</small></button>
+        <button class="weg" type="button" data-weg="${esc(b.w)}" aria-label="Verwijder ${esc(b.w)}" title="Verwijderen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </li>`).join("");
+  }
+
+  function wissel(w) {
+    if (isBewaard(w)) verwijder(w);
+    else {
+      const x = WOORDEN.find(x => x.w === w);
+      bewaard.push({ w: x.w, d: x.d, at: Date.now() });
+      opslaan(); zetBewaarKnop(); tekenLijst();
+      melding(`“${x.w}” bewaard`);
+    }
+  }
+
+  function verwijder(w) {
+    const i = bewaard.findIndex(b => b.w === w);
+    if (i < 0) return;
+    laatstVerwijderd = bewaard.splice(i, 1)[0];
+    opslaan(); zetBewaarKnop(); tekenLijst();
+    melding(`“${w}” verwijderd`, true);
+  }
+
+  function melding(tekst, ongedaan = false) {
+    $("toast-tekst").textContent = tekst;
+    $("toast-knop").hidden = !ongedaan;
+    $("toast").style.paddingRight = ongedaan ? "" : "18px";
+    $("toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").hidden = true, ongedaan ? 5000 : 2200);
+  }
+
+  function ander() {
+    if (N < 2) return;
+    let i; do i = Math.floor(Math.random() * N); while (i === huidig);
+    toon(i);
+  }
+
+  $("datum").textContent = new Date().toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  $("ververs").addEventListener("click", ander);
+  $("bewaar").addEventListener("click", () => wissel(WOORDEN[huidig].w));
+  $("vandaag").addEventListener("click", () => toon(dagIndex(vandaagNr())));
+  $("zoek").addEventListener("input", tekenLijst);
+  $("toast-knop").addEventListener("click", () => {
+    if (laatstVerwijderd && !isBewaard(laatstVerwijderd.w)) { bewaard.push(laatstVerwijderd); opslaan(); zetBewaarKnop(); tekenLijst(); }
+    laatstVerwijderd = null; $("toast").hidden = true;
+  });
+  $("lijst").addEventListener("click", e => {
+    const weg = e.target.closest("[data-weg]");
+    if (weg) return verwijder(weg.dataset.weg);
+    const open = e.target.closest("[data-w]");
+    if (open) {
+      const i = WOORDEN.findIndex(x => x.w === open.dataset.w);
+      if (i >= 0) { toon(i); $("kaart").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+    }
+  });
+  $("kopieer").addEventListener("click", async () => {
+    const tekst = [...bewaard].sort((a, b) => a.w.localeCompare(b.w, "nl")).map(b => `${b.w}: ${b.d}`).join("\n");
+    try { await navigator.clipboard.writeText(tekst); melding("Lijst gekopieerd"); }
+    catch { melding("Kopiëren lukte niet"); }
+  });
+  addEventListener("keydown", e => {
+    if (e.target.matches("input,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "r" || e.key === "R") ander();
+    if (e.key === "b" || e.key === "B") wissel(WOORDEN[huidig].w);
+  });
+  // Ververs naar het nieuwe woord van de dag als de pagina over middernacht openstaat.
+  let dag = vandaagNr();
+  setInterval(() => { if (vandaagNr() !== dag) { dag = vandaagNr(); toon(dagIndex(dag)); } }, 60000);
+  // Andere tabbladen houden de lijst gelijk.
+  addEventListener("storage", e => { if (e.key === SLEUTEL) { bewaard = laad(); zetBewaarKnop(); tekenLijst(); } });
+
+  toon(huidig, false);
+  tekenLijst();
+}
+</script>
+</body>
+</html>
