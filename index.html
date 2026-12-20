@@ -117,6 +117,8 @@ footer{color:var(--on-bg);opacity:.75;font-size:14px;margin-top:36px}
 {
   const $ = id => document.getElementById(id);
   const SLEUTEL = "moeilijk-woord:bewaard";
+  // In de Android-app staat de lijst in de app zelf (window.Android), zodat de widget hem ook ziet.
+  const app = window.Android;
   const N = WOORDEN.length;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -131,8 +133,6 @@ footer{color:var(--on-bg);opacity:.75;font-size:14px;margin-top:36px}
   let bewaard = laad();
   let toastTimer, laatstVerwijderd;
 
-  // In de Android-app staat de lijst in de app zelf (window.Android), zodat de widget hem ook ziet.
-  const app = window.Android;
   function laad() {
     try { const v = JSON.parse(app ? app.getSaved() : localStorage.getItem(SLEUTEL)); return Array.isArray(v) ? v : []; }
     catch { return []; }
