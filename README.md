@@ -21,3 +21,7 @@ In `apk/moeilijk-woord.apk` staat een kant-en-klare app voor Android 8 of nieuwe
 **Installeren:** download `apk/moeilijk-woord.apk` op je telefoon (op GitHub: open het bestand en tik op *Download raw file*). Open het en sta installeren uit deze bron toe als Android daarom vraagt. Houd daarna je startscherm ingedrukt, kies **Widgets** en sleep **Moeilijk woord van de dag** naar je scherm. Je kunt hem groter of kleiner maken: klein toont het woord, middel ook de betekenis, groot ook de voorbeeldzin en de herkomst.
 
 **Zelf bouwen:** de broncode staat in `android/`. Met de Android SDK: `cd android && ./gradlew assembleRelease`. De app wordt ondertekend met `android/keystore/moeilijk-woord.keystore` (wachtwoord `moeilijkwoord`), zodat een nieuwe versie over de oude heen installeert. De woorden komen uit `woorden.js`.
+
+## Barneveld op de fiets
+
+In de map `barneveld/` staat een los project: een 3D-fietswereld van een deel van Barneveld, gemaakt uit open data. Zie [barneveld/README.md](barneveld/README.md).

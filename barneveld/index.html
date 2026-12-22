@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Barneveld op de fiets</title>
-<meta name="claude:search" content="Een 3D-fietswereld van een woonwijk in Barneveld, opgebouwd uit open kaartdata met echte straten, huizen, water en groen. Je fietst rond met toetsenbord of duim, met straatnaambord, snelheid en minikaart. Lijkt op een fietssimulator of een kleine digital twin.">
+<meta name="claude:search" content="Een 3D-fietswereld van een woonwijk in Barneveld, opgebouwd uit open kaartdata met echte straten, huizen, water en groen. Je fietst rond met toetsenbord of duim, met straatnaambord, snelheid en minikaart, en kunt een bezorgrit langs vijf adressen op tijd rijden. Lijkt op een fietssimulator of een kleine digital twin.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
 :root{--blauw:#0b4ea2;--wit:#fff;--inkt:#12202e;--rood:#b8432f}
@@ -21,6 +21,9 @@ canvas{display:block}
 button,select{font:inherit;font-weight:600;font-size:16px;color:var(--inkt);background:#fffffff0;border:0;border-radius:8px;min-height:44px;padding:0 14px;touch-action:manipulation;cursor:pointer}
 select{width:124px;text-overflow:ellipsis}
 button:focus-visible,select:focus-visible{outline:3px solid var(--blauw);outline-offset:2px}
+#doel{left:calc(14px + env(safe-area-inset-left));top:calc(128px + env(safe-area-inset-top));max-width:calc(100vw - 172px);display:flex;align-items:center;gap:10px;background:#fffffff0;color:var(--inkt);border-radius:8px;padding:8px 14px 8px 10px;line-height:1.25;font-size:15px;font-variant-numeric:tabular-nums}
+#pijl{flex:none;color:#e8560c}
+#melding{left:50%;bottom:calc(136px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(88vw,440px);background:var(--inkt);color:var(--wit);border-radius:8px;padding:12px 18px;text-align:center;font-weight:600}
 .duim{display:none}
 @media(pointer:coarse){.duim{display:block}}
 #stuur{left:calc(18px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:min(44vw,190px);height:84px;border-radius:42px;background:#ffffff55;border:2px solid #ffffffb0;pointer-events:auto;touch-action:none}
@@ -43,9 +46,13 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--blauw);outline
 <canvas id="beeld" aria-label="3D-wereld"></canvas>
 <div class="hud bord" id="straat" aria-live="polite" hidden></div>
 <div class="hud" id="meter" hidden><b id="kmu">0</b> km/u<br><span id="afstand">0 m</span></div>
+<div class="hud" id="doel" hidden><svg id="pijl" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2 20 21 12 16.5 4 21Z" fill="currentColor"/></svg><div><b id="doelnaam"></b><br><span id="doelstand"></span></div></div>
+<div class="hud" id="melding" role="status" hidden></div>
 <canvas class="hud" id="kaart" width="248" height="248" hidden></canvas>
 <div class="hud" id="balk" hidden>
+  <button id="rit">Bezorgrit</button>
   <button id="kijk">Vanaf zadel</button>
+  <button id="bel">Bel</button>
   <select id="naar" aria-label="Ga naar straat"><option value="">Ga naar…</option></select>
 </div>
 <div class="hud duim" id="stuur" hidden><div id="knop"></div></div>
