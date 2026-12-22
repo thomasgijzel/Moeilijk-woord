@@ -6,3 +6,6 @@ android/local.properties
 
 # Werkmap van de iPhone-widget (staat in je Claude-account)
 iphone-widget/
+
+# Barneveld: ruwe kaartdata
+barneveld/bron/
