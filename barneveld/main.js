@@ -18,14 +18,18 @@ async function laden() {
     return r;
   };
   const w = await (await haal('data/wereld.json')).json();
-  const lezer = (await haal('data/wereld.bin')).body.getReader();
-  const buf = new Uint8Array(w.bytes);
+  // data.json: gzip in base64, want niet elke host geeft losse binaire bestanden door
+  const lezer = (await haal('data/data.json')).body.getReader(), delen = [];
   for (let n = 0; ;) {
     const { done, value } = await lezer.read();
-    if (done) { if (n !== w.bytes) throw new Error('wereld.bin is onvolledig'); break; }
-    buf.set(value, n); n += value.length;
-    $('stap').textContent = `Kaart laden ${Math.round(n / w.bytes * 100)}%`;
+    if (done) break;
+    delen.push(value); n += value.length;
+    $('stap').textContent = `Kaart laden ${Math.min(99, Math.round(n / w.pakket * 100))}%`;
   }
+  const [tekst] = JSON.parse(await new Blob(delen).text()), ruw = atob(tekst), gz = new Uint8Array(ruw.length);
+  for (let i = 0; i < ruw.length; i++) gz[i] = ruw.charCodeAt(i);
+  const buf = new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if (buf.length !== w.bytes) throw new Error('data.json is onvolledig');
   const lees = T => ([o, n]) => new T(buf.buffer, o, n);
   return { w, i16: lees(Int16Array), u16: lees(Uint16Array), u8: lees(Uint8Array), u32: lees(Uint32Array) };
 }

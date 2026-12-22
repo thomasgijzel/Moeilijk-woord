@@ -1,4 +1,4 @@
-"""Bouwt data/wereld.json + data/wereld.bin uit de opgehaalde kaartdata.
+"""Bouwt data/wereld.json + data/data.json (gzip in base64) uit de opgehaalde kaartdata.
 
 Gebruik: python build_world.py BRONMAP [--grootte 1200]
 Vereist: pip install shapely pyproj numpy scipy pillow mapbox_earcut tifffile imagecodecs
@@ -9,7 +9,7 @@ Alles staat in meters in Rijksdriehoekscoordinaten (EPSG:28992) ten opzichte van
 het midden: x = oost, z = zuid, y = omhoog. De viewer weet niets van de bronnen;
 wie een betere bron toevoegt, hoeft alleen dit script aan te passen.
 """
-import argparse, collections, json, logging, math, os, random, shutil
+import argparse, base64, collections, gzip, json, logging, math, os, random, shutil
 import mapbox_earcut as earcut
 import numpy as np
 import tifffile
@@ -470,7 +470,9 @@ world = dict(versie=1, bronKort="© PDOK, 3DBAG, OpenStreetMap, Overture Maps", 
 os.makedirs(OUT, exist_ok=True)
 if os.path.abspath(A.bron) != os.path.abspath(OUT): shutil.copytree(os.path.join(A.bron, "foto"), os.path.join(OUT, "foto"), dirs_exist_ok=True)
 world["bytes"] = len(blob)
+pakket = json.dumps([base64.b64encode(gzip.compress(bytes(blob), 9, mtime=0)).decode()])
+world["pakket"] = len(pakket)
 json.dump(world, open(os.path.join(OUT, "wereld.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-open(os.path.join(OUT, "wereld.bin"), "wb").write(blob)
+open(os.path.join(OUT, "data.json"), "w").write(pakket)
 im.resize((800, 800)).point(lambda v: min(255, v * 25)).save(os.path.join(A.bron, "controle.png"))
-print("json", os.path.getsize(os.path.join(OUT, "wereld.json")) // 1024, "kB; bin", len(blob) // 1024, "kB")
+print("json", os.path.getsize(os.path.join(OUT, "wereld.json")) // 1024, "kB; bin", len(blob) // 1024, "kB; ingepakt", len(pakket) // 1024, "kB")

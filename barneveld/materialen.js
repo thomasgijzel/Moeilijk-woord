@@ -66,7 +66,10 @@ export function maakMaterialen(renderer) {
     const f = foto(b);
     if (dichtbij && !f.status) {
       f.status = 1;
-      lader.load(b.foto, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; f.waarde.value = t; f.status = 2; }, undefined, () => { f.status = 0; });
+      fetch(b.foto).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(async d => {
+        const url = URL.createObjectURL(d);          // via fetch en blob: werkt ook in een afgeschermd venster
+        try { const t = await lader.loadAsync(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; f.waarde.value = t; f.status = 2; } finally { URL.revokeObjectURL(url); }
+      }).catch(e => { console.warn(b.foto, e); setTimeout(() => { f.status = 0; }, 5000); });
     } else if (!dichtbij && f.status === 2) { f.waarde.value.dispose(); f.waarde.value = leeg; f.status = 0; }
   }
   const metFoto = (sh, b) => {

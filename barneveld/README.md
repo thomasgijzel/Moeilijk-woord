@@ -32,7 +32,7 @@ python tools/download_nl.py bron --lat 52.128 --lon 5.578 --grootte 1200
 python tools/build_world.py bron --lat 52.128 --lon 5.578 --grootte 1200
 ```
 
-De wereld bestaat uit blokken van 200 meter. Luchtfoto's laden pas in de buurt, de rest van de data nog in een keer; voor heel Barneveld moet `wereld.bin` ook per blok geladen worden.
+De wereld bestaat uit blokken van 200 meter. Luchtfoto's laden pas in de buurt, de rest van de data nog in een keer; voor heel Barneveld moet `data.json` ook per blok geladen worden.
 
 - `tools/build_world.py`: bronnen omzetten naar `data/`
 - `main.js`: laden, fietsen, camera, bezorgrit
